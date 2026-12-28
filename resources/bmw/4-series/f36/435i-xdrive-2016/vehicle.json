@@ -9,6 +9,7 @@
     2016
   ],
   "market": "US",
+  "built": "2016-02",
   "typeCode": "4B33",
   "engine": "N55B30M0, 3.0 L turbo",
   "transmission": "GA8HP45Z, ZF 8-speed automatic",
@@ -22,24 +23,42 @@
     "bmw/shared/chassis/f3x",
     "zf/8hp"
   ],
-  "partsCatalog": "https://www.realoem.com/bmw/enUS/partgrp?id=4B33-USA---F36-BMW-435iX",
-  "variations": [
-    {
-      "name": "Brakes: standard, M Sport, or 18-inch M Performance",
-      "changes": "Calipers, discs, pads, rear guard plates"
-    },
-    {
-      "name": "M Performance Power Kit",
-      "changes": "Air box, engine cover, engine software. Factory intake steps and the filter number may not fit"
-    },
-    {
-      "name": "Adaptive dampers",
-      "changes": "Struts and shocks with a cable"
-    },
-    {
-      "name": "Variable sport steering",
-      "changes": "Steering gear"
-    }
+  "partsCatalog": "https://www.realoem.com/bmw/enUS/partgrp?id=4B33-USA-02-2016-F36-BMW-435iX",
+  "options": {
+    "2NH": "M Sport brakes: 370 mm discs in front, 345 mm behind, fixed calipers. From July 2015 on, the parts catalog adds a second coolant radiator in the wheel housing",
+    "2VF": "Adaptive M suspension: struts and shocks with a cable each",
+    "2VL": "Variable sport steering: its own steering gear",
+    "2TB": "Sport automatic transmission",
+    "2VB": "Tire pressure monitor",
+    "23N": "18-inch wheels, style 398: 225/45 R18 in front, 255/40 R18 behind",
+    "337": "M Sport package",
+    "715": "M aerodynamics package: its own bumpers and side skirts",
+    "302": "Alarm system",
+    "316": "Power tailgate",
+    "322": "Comfort Access",
+    "3AG": "Rear view camera",
+    "5DL": "Surround View: cameras in the mirrors and the front bumper",
+    "508": "Parking sensors, front and rear",
+    "403": "Glass sunroof: reset it after the battery was off",
+    "459": "Power front seats with memory",
+    "481": "Sport seats",
+    "494": "Heated front seats",
+    "4NE": "Heater in the crankcase vent line",
+    "521": "Rain sensor",
+    "522": "Xenon headlights: high voltage",
+    "524": "Adaptive headlights",
+    "534": "Automatic climate control",
+    "544": "Cruise control with braking",
+    "609": "Navigation Professional",
+    "610": "Head-up display",
+    "688": "Harman Kardon sound",
+    "710": "M steering wheel",
+    "823": "Hot climate version",
+    "840": "Raised top speed",
+    "842": "Cold climate version"
+  },
+  "fitted": [
+    "M Performance Power Kit: air box, engine cover, engine software. Factory intake steps and the air filter number may not fit"
   ],
   "missingAttachments": [
     "SI B27 04 15: transfer case fault-finding chart",

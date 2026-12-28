@@ -8,6 +8,7 @@ What was made for this repo is under CC BY-SA 4.0 (3D models, jobs, parts) or MI
 | three-mesh-bvh | `lib/` | MIT, `lib/three-mesh-bvh-license.txt` |
 | meshoptimizer decoder | `lib/meshopt_decoder.module.js` | MIT, named in the file |
 | Fonts Anton, Michroma, Orbitron | `model-src/model/fonts/` | SIL Open Font License 1.1, `LICENSE` in each package |
+| BMW of North America's service bulletins | `resources/**/files/` | © BMW of North America. Published by NHTSA, whose [terms](https://www.nhtsa.gov/about-nhtsa/terms-use) say information on its site may be distributed or copied |
 
 Mazda, MX-5, Miata, Mazdaspeed, Bose and other names and logos belong to their owners. They are shown only to name the car and its parts. This project is not connected with any of them.
 

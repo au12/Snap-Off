@@ -6,13 +6,13 @@ For when the Bentley manual, a library's repair database or BMW ISTA is at hand.
 
 ## First: used by many jobs
 
-- [ ] **Lift points and jack stands**: BMW’s drawing of the points. Look in the owner’s manual first
+- [ ] **Lift points and jack stands**: Where jack stands go. BMW’s manual shows the four points for the jack and says nothing about stands
   - Bentley: 010, 020
   - BMW: no number yet, search for "lifting the car, jacking points"
 - [ ] **Underbody panels**: Screw positions
   - BMW 51 47 490: Removing and installing/replacing underbody protection
   - BMW 51 47 491: Removing and installing/replacing rear underbody protection
-- [ ] **Wheels off and on**: Wheel bolt torque. The owner’s manual may have it
+- [ ] **Wheels off and on**: Wheel bolt torque: sources give 115, 120 and 140 N·m
   - BMW 36 10 300: Front and rear wheel
 - [ ] **Battery**: Clamp and bracket torques. Order: negative off first, on last
   - Bentley: 121
@@ -20,7 +20,7 @@ For when the Bentley manual, a library's repair database or BMW ISTA is at hand.
 
 ## Oil and fluids
 
-- [ ] **Engine oil and filter**: A guide with the steps, read in full, and the lift points. BMW already gives the amount and both torques
+- [ ] **Engine oil and filter**: A guide with the steps, read in full. BMW already gives the amount and both torques
   - Bentley: 020
   - BMW: no number yet, search for "engine oil change, N55"
 - [ ] **Transmission oil**: Pan bolt torque and order, lift points
@@ -84,7 +84,7 @@ For when the Bentley manual, a library's repair database or BMW ISTA is at hand.
 - [ ] **Water pump**: How it comes out with xDrive, and torques
   - Bentley: 170
   - BMW: no number yet, search for "electric coolant pump, N55 with xDrive"
-- [ ] **Radiator**: Steps and torques
+- [ ] **Radiator**: Steps and torques, and whether the car has the second coolant radiator
   - Bentley: 170
   - BMW 17 11 035: Fan cowl with electric fan
 
@@ -110,25 +110,25 @@ For when the Bentley manual, a library's repair database or BMW ISTA is at hand.
 - [ ] **Front control arms and tension struts**: Sources disagree on the ball joint nuts
   - Bentley: 310
   - BMW: no number yet, search for "wishbone and tension strut, front, xDrive"
-- [ ] **Tie rods**: Sources disagree on the nut
+- [ ] **Tie rods**: Sources disagree on the nut. BMW’s bulletin is for cars without variable sport steering
   - Bentley: 320
   - BMW 32 21 251: Replacing left and right tie rods
 - [ ] **Front wheel bearings**: Read the FCP guide in full, then confirm its torques
   - Bentley: 310
   - BMW: no number yet, search for "wheel bearing, front"
-- [ ] **Struts, springs and shocks**: Read the FCP guide in full, then confirm its torques
+- [ ] **Struts, springs and shocks**: Read the FCP guide in full, then confirm its torques. The adaptive dampers have a cable each
   - Bentley: 310, 330
   - BMW: no number yet, search for "spring strut, front"
   - BMW: no number yet, search for "shock absorber, rear"
 
 ## Brakes
 
-- [ ] **Front pads and discs**: Torques, and which brakes are on the car
+- [ ] **Front pads and discs**: BMW’s torques for the caliper and wheel bolts
   - Bentley: 340
   - BMW 34 11 000: Brake pads, front
   - BMW 34 11 220: Both front brake discs
   - BMW 34 35 001: Pad wear sensor, front
-- [ ] **Rear pads and discs**: Torques, and which brakes are on the car
+- [ ] **Rear pads and discs**: BMW’s torques for the caliper and wheel bolts, and how to set the parking brake shoes
   - Bentley: 340
   - BMW 34 21 200: Brake pads, rear
   - BMW 34 21 320: Brake disc, rear
@@ -141,17 +141,15 @@ For when the Bentley manual, a library's repair database or BMW ISTA is at hand.
 
 ## Body, doors and lights
 
-- [ ] **Front bumper**: Steps for the F36 bumper. BMW’s F30 instructions show a similar one
+- [ ] **Front bumper**: Steps for the F36 bumper with the M aerodynamics package. BMW’s F30 instructions show the same kind, with its sensors and cameras
   - BMW 51 11 156: Removing and installing front bumper panel
 - [ ] **Front door trim**: The F36 door’s own clips
   - BMW 51 41 000: Removing and installing left or right front door trim panel
-- [ ] **Door that doesn’t open from outside**: How the door handle support comes out. The rest is there
+- [ ] **Door that doesn’t open from outside**: How the door handle support comes out. BMW’s pictures are from its bulletin for cars built in October 2015
   - BMW 51 21 125: Outside door handle support with lock barrel, front
   - BMW 51 21 126: Outside door handle support, rear
-- [ ] **Headlight**: Steps for the car’s headlights
+- [ ] **Headlight**: How the headlight comes out. BMW’s manual leaves the xenon parts to a shop, because of their high voltage
   - BMW 63 12 140: Removing and installing (replacing) left headlight
-- [ ] **Rear light**: How the light comes out, and its torque. BMW’s bulletin shows the burnt plug
-  - BMW 63 21 260: Removing and installing (replacing) left rear light
 
 ## Electrical and A/C
 
@@ -174,16 +172,17 @@ Each has a source, but none good enough to put in a guide without "Check on car"
 | --- | --- | --- | --- |
 | Ball joint nuts of the front control arm and tension strut | 129 ft-lb (175 N·m), or 74 ft-lb (100 N·m) then 90° | conflict | FCP front control arms, FCP front axle shafts, 034 front subframe guide |
 | Tie rod end nut | 129 ft-lb (175 N·m), with or without 90° | conflict | IA Euro front differential, 034 front subframe guide, F30Post tension strut |
+| Wheel bolts | 103 ft-lb (140 N·m), or 85–89 ft-lb (115–120 N·m) | conflict | IA Euro front differential, FCP M Sport front brakes, Department Six torque list |
+| Front brake discs, M Sport brakes, 370 × 30 mm | 34 10 6 797 606 | unverified | RealOEM 4B33 |
+| Rear brake discs, M Sport brakes, 345 × 24 mm | 34 20 6 894 382 | unverified | RealOEM 4B33 |
+| Front caliper bolts, M12 × 1.5 × 43, 4 | 34 10 6 864 424 | unverified | RealOEM 4B33 |
+| Rear caliper bolts, M12 × 1.5 × 32, 4 | 34 20 6 850 536 | unverified | RealOEM 4B33 |
+| Second coolant radiator, in the wheel housing | 17 11 7 628 057 | unverified | RealOEM 4B33 |
 | Air filter | 13 71 7 602 643 | unverified | BMW F36 parts list |
 | Drive belt | 11 28 7 628 661 | unverified | BMW F36 parts list |
-| Front brake pads | 34 11 6 859 066 | unverified | BMW F36 parts list |
-| Rear brake pads | 34 20 6 799 813 | unverified | BMW F36 parts list |
-| Front brake discs | 34 11 6 792 223 | unverified | BMW F36 parts list |
 | Oil filter | 11 42 7 566 327 | unverified | BMW F36 parts list |
 | Spark plug | 12 12 0 037 582 | unverified | BMW F36 parts list |
 | Cabin filter | 64 11 9 237 555 | unverified | BMW F36 parts list |
-| Front pad wear sensor | 34 35 6 792 289 | unverified | BMW F36 parts list |
-| Rear pad wear sensor | 34 35 6 792 292 | unverified | BMW F36 parts list |
 | Oil pan bolts M8x26 | 71 in-lb (8 N·m), then 90° | unverified | IA Euro oil pan gasket |
 | Oil pan bolts M8x92 and M8x112 | 71 in-lb (8 N·m), then 180° | unverified | IA Euro oil pan gasket |
 | Transmission to oil pan M8x50 | 14 ft-lb (19 N·m) | unverified | IA Euro oil pan gasket |
@@ -201,13 +200,17 @@ Each has a source, but none good enough to put in a guide without "Check on car"
 | Transfer case brace to body | 15 ft-lb (20 N·m) | unverified | F30Post transfer case torques |
 | Transfer case to brace | 50 ft-lb (68 N·m) | unverified | F30Post transfer case torques |
 | Front door trim screws, 2 | 23 in-lb (2.6 N·m) | unverified | SI B51 10 14 |
-| Front brake caliper bracket | 81 ft-lb (110 N·m) | unverified | FCP front axle shafts |
-| Wheel bolts | 103 ft-lb (140 N·m) | unverified | IA Euro front differential |
+| Front brake caliper bolts | 81 ft-lb (110 N·m) | unverified | FCP M Sport front brakes, FCP front axle shafts |
+| Rear brake caliper bolts, M Sport brakes | 37 ft-lb (50 N·m), then 90° | unverified | FCP M Sport rear brakes |
 | Rear control arm to subframe | 122 ft-lb (165 N·m) | unverified | 034 rear subframe guide |
 | Rear shock, lower bolt | 74 ft-lb (100 N·m), then 90° | unverified | 034 rear subframe guide |
 | Transmission oil pan bolts, 13, T40 | 35 in-lb (4 N·m), then 45° | unverified | FCP 8HP oil change |
 | Thermostat | 11 53 7 598 865 | matched | BMW F36 parts list, getBMWparts cooling |
 | Water pump | 11 51 8 635 090 | matched | BMW F36 parts list, getBMWparts cooling |
+| Front brake pads, M Sport brakes | 34 11 6 865 460, or 34 11 6 878 882 | matched | RealOEM 4B33, BimmerWorld brake sizes |
+| Rear brake pads, M Sport brakes | 34 21 6 887 576 | matched | RealOEM 4B33, BimmerWorld brake sizes |
+| Front pad wear sensor | 34 35 6 792 289 | matched | BMW F36 parts list, RealOEM 4B33 |
+| Rear pad wear sensor | 34 35 6 792 292 | matched | BMW F36 parts list, RealOEM 4B33 |
 | Valve cover screws | 75 in-lb (8.5 N·m) | matched | FCP valve cover, IA Euro valve cover |
 | Oil filter housing to cylinder head | 16 ft-lb (22 N·m) | matched | FCP oil filter housing, IA Euro oil filter housing |
 | Oil cooler to oil filter housing | 12 ft-lb (16 N·m) | matched | FCP oil filter housing, IA Euro oil filter housing |

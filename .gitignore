@@ -18,4 +18,5 @@ model-src/built/
 *.heic
 *.jpg
 *.jpeg
-resources/**/files/
+!resources/**/files/*.pdf
+resources/**/local/
