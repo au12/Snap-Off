@@ -1,6 +1,6 @@
 # Versions
 
-Live: v32, page 1798367415-2d8e
+Live: v33, page 1798426243-16cf
 
 `Live` is the version on the app page. Each version ends with a commit named after it, for example `v2: ...` (v1 is the first commit). How to save one or go back: `./update.py --help`. Times are UTC. The history in git starts at v28, so `back` can't go further back than that.
 
@@ -38,3 +38,4 @@ Live: v32, page 1798367415-2d8e
 | v30 | 2026-12-27 09:36 | Contribute on GitHub link in the top bar |
 | v31 | 2026-12-27 09:44 | Top bar stays readable in narrow windows |
 | v32 | 2026-12-27 10:29 | Picture for links to the app, starter bolt torque marked to check |
+| v33 | 2026-12-27 23:02 | Right side names on right-hand-drive cars, jobs without a view of their own open |

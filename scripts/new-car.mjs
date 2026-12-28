@@ -1,13 +1,15 @@
 // Starts a new car: its folder in cars/, with every data file the app needs and a gray box in place of the 3D model, and its line in cars/index.js.
 // node scripts/new-car.mjs KEY "2006 Make Model" --length 400 --width 170 --height 125 --wheelbase 233      (cm)
+// Right-hand drive: add --driver right
 // The guide for what comes next: car-src/README.md
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), stop = why => { console.error('STOPPED: ' + why); process.exit(1); };
 const args = process.argv.slice(2), size = {}, plain = [];
-while (args.length) { const a = args.shift(); if (a.startsWith('--')) size[a.slice(2)] = Number(args.shift()); else plain.push(a); }
-const [key, name] = plain, { length: L, width: W, height: H, wheelbase: B } = size;
+while (args.length) { const a = args.shift(); if (a.startsWith('--')) size[a.slice(2)] = a === '--driver' ? args.shift() : Number(args.shift()); else plain.push(a); }
+const [key, name] = plain, { length: L, width: W, height: H, wheelbase: B, driver = 'left' } = size;
 if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(key || '') || !name || plain.length > 2) stop('give a key and a name: new-car.mjs honda-s2000-2006 "2006 Honda S2000" --length ...');
 if (![L, W, H, B].every(v => v > 50 && v < 1000) || B >= L) stop('give --length, --width, --height and --wheelbase of the car in cm');
+if (!['left', 'right'].includes(driver)) stop('--driver is left or right, the side the steering wheel is on');
 const dir = `${ROOT}/cars/${key}`, index = `${ROOT}/cars/index.js`; if (fs.existsSync(dir)) stop(`cars/${key} is already there`);
 
 // ---- the gray box: the car's outer size, with blocks where the wheels are. App units: 1 = 10 cm, x to the car's left, y up, z forward. The middle of the front axle, on the ground, is 0, 0, 0
@@ -31,8 +33,8 @@ const body = Buffer.concat([chunk(pad(Buffer.from(JSON.stringify(doc)), ' '), 'J
 const js = v => JSON.stringify(v).replace(/"([a-zA-Z]\w*)":/g, '$1: ').replaceAll(',', ', ').replaceAll('"', "'"), r = v => +v.toFixed(1);
 const midZ = r((front + back) / 2), midY = r(u(H) * .4), view = (from, at, turn, reach) => `view: { from: ${js(from.map(r))}, at: ${js(at.map(r))}, wide: true }, light: { at: ${js(at.map(r))}, turn: ${turn}, reach: ${reach} }`;
 const q = s => `'${s.replace(/[\\']/g, '\\$&')}'`, shared = '../../../data', files = {
-  car: `// The car itself. \`size\` in cm.\nexport default {\n  id: ${q(key)},\n  name: ${q(name)},\n  size: { length: ${L}, width: ${W}, height: ${H}, wheelbase: ${B} },\n  saveCar: true,\n};\n`,
-  areas: `// The places on the car: where the camera stands when a step has no view of its own, and the light. App units: 1 = 10 cm, [to the car's left, up, forward], from the middle of the front axle, on the ground.\nexport const areas = {\n  car: { name: 'Car', ${view([u(L) * .8, u(L) * .6, midZ + u(L) * 1.05], [0, midY, midZ], 0, r(u(L) / 2))} },\n  bay: { name: 'Engine bay', ${view([0, u(H) + 8, front + 4], [0, u(H) * .45, 0], 0, 9)} },\n  cabin: { name: 'Interior', ${view([1.2, u(H) * .95, back + u(L) * .3], [0, u(H) * .5, midZ + 4], 180, 9)} },\n  trunk: { name: 'Trunk', ${view([0, u(H) + 6, back - 6], [0, u(H) * .45, back + 6], 180, 9)} },\n};\n// key: { name, area, model }. \`base\` has to be there: parts without a \`file\` are in it. \`shell: true\` marks the body around the car, which Hide body takes off.\nexport const files = {\n  base: { name: 'car', area: 'bay', model: 'model/base.glb.txt' },\n};\n// what loads first\nexport const first = ['base'];\n`,
+  car: `// The car itself. \`size\` in cm.\nexport default {\n  id: ${q(key)},\n  name: ${q(name)},\n  size: { length: ${L}, width: ${W}, height: ${H}, wheelbase: ${B} },\n${driver === 'right' ? "  driver: 'right',\n" : ''}  saveCar: true,\n};\n`,
+  areas: `// The places on the car: where the camera stands when a step has no view of its own, and the light. App units: 1 = 10 cm, [to the car's left, up, forward], from the middle of the front axle, on the ground.\nexport const areas = {\n  car: { name: 'Car', ${view([u(L) * .8, u(L) * .6, midZ + u(L) * 1.05], [0, midY, midZ], 0, r(u(L) / 2))} },\n  bay: { name: 'Engine bay', ${view([0, u(H) + 8, front + 4], [0, u(H) * .45, 0], 0, 9)} },\n  cabin: { name: 'Interior', ${view([driver === 'right' ? -1.2 : 1.2, u(H) * .95, back + u(L) * .3], [0, u(H) * .5, midZ + 4], 180, 9)} },\n  trunk: { name: 'Trunk', ${view([0, u(H) + 6, back - 6], [0, u(H) * .45, back + 6], 180, 9)} },\n};\n// key: { name, area, model }. \`base\` has to be there: parts without a \`file\` are in it. \`shell: true\` marks the body around the car, which Hide body takes off.\nexport const files = {\n  base: { name: 'car', area: 'bay', model: 'model/base.glb.txt' },\n};\n// what loads first\nexport const first = ['base'];\n`,
   parts: `// Every part the app can name: { name, number, nodes: [object names in the 3D file], file, specs: [[label, value]], axis }. All fields: docs/jobs.md\nimport details from './details.js';\nimport joins from './joins.js';\n\nconst parts = {\n  placeholder: { name: 'Placeholder', nodes: ['placeholder'] }, // the gray box. Goes away with the first real model\n};\nfor (const id in parts) Object.assign(parts[id], details[id], joins[id]);\nexport default parts;\n`,
   details: `// What each part does, in a sentence or two: partId: { does: '...' }. Every part needs one.\nexport default {\n  placeholder: { does: 'Shows the size of the car until its 3D model is there.' },\n};\n`,
   joins: `// What is joined to what: partId: { ends: [...], on: [...], through: [...], holds: [...], around: [...] }. Write each join once, the app shows it on both parts.\nexport default {};\n`,

@@ -1,29 +1,26 @@
 name: Add a job
-description: A repair or check for the car that is already in the app.
+description: A repair or check for a car that is in the app. Build it right away, or suggest it for someone else.
 labels: [enhancement]
 body:
   - type: textarea
     id: job
     attributes:
       label: The job
-      description: What is done, and to which part.
+      description: Which car, what is done, and to which part.
     validations:
       required: true
-  - type: textarea
-    id: source
-    attributes:
-      label: Sources for the steps and values
-      description: Name them and do not paste pages.
-    validations:
-      required: true
-  - type: textarea
-    id: models
-    attributes:
-      label: 3D parts that are missing
-      description: Parts the steps need and the app does not show yet.
-  - type: textarea
+  - type: dropdown
     id: who
     attributes:
-      label: Will you or your agent build it?
+      label: Who builds it?
+      description: If it's you, start right away. How it works is in AGENTS.md.
+      options:
+        - I'm on it, with my agent or without
+        - Free for anyone to pick up
     validations:
       required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: For example where the steps and values come from. Free service manuals are at https://lemon-manuals.la/. Name the source, don't paste pages from it. You can leave this empty.

@@ -6,7 +6,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TOP = {
   '.github': 'forms, checks and owners on GitHub', '.gitattributes': 'which files go through Git LFS', '.gitignore': 'what stays out', '.lfsconfig': 'no downloads on clone', '.editorconfig': 'indents and line ends',
   'README.md': 'for people who find the repo', 'AGENTS.md': 'how the repo works', 'CLAUDE.md': 'points to AGENTS.md', 'CONTRIBUTING.md': 'how to send a change', 'MAINTAINING.md': 'how the owner’s threads work',
-  'SECURITY.md': 'how to report a security problem', 'CODE_OF_CONDUCT.md': 'how people treat each other', 'LICENSE': 'MIT', 'THIRD-PARTY.md': 'licenses of what others made', 'VERSIONS.md': 'versions of the app, written by update.py',
+  'GOVERNANCE.md': 'who decides, and what happens if the owner leaves', 'CONTRIBUTORS.md': 'who built what', 'SECURITY.md': 'how to report a security problem', 'CODE_OF_CONDUCT.md': 'how people treat each other', 'LICENSE': 'MIT, for the code', 'LICENSE-CC-BY-SA': 'for models, jobs and parts', 'THIRD-PARTY.md': 'licenses of what others made', 'VERSIONS.md': 'versions of the app, written by update.py',
   'index.html': 'the app’s page', 'app.css': 'the app’s look', 'js': 'the app’s code, the same for every car', 'lib': 'libraries by others',
   'cars': 'every car but the first: data and 3D files', 'car-src': 'scripts that build their 3D files', 'data': 'the first car’s jobs and parts', 'model': 'the first car’s 3D files', 'model-src': 'the first car’s 3D sources',
   'docs': 'rules and guides, and the README’s pictures', 'scripts': 'checks and tools', 'checks': 'known notes of the checks', 'update.py': 'one command for check, merge and publish',

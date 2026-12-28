@@ -1,6 +1,6 @@
-# Not covered by the license of this repo
+# Not covered by the licenses of this repo
 
-The MIT license in `LICENSE` covers what was made for this repo: code, data, texts and 3D models. These parts belong to others:
+What was made for this repo is under CC BY-SA 4.0 (3D models, jobs, parts) or MIT (code, tools, guides). The README says which folder is which. These parts belong to others and keep their own license, whichever folder they are in:
 
 | What | Where | License |
 |---|---|---|

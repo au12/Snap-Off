@@ -1,5 +1,5 @@
 name: Suggest a feature
-description: Something the app should do, or do differently.
+description: Something the app should do, or do differently. You may build it without waiting for an answer.
 labels: [enhancement]
 body:
   - type: textarea
@@ -20,7 +20,13 @@ body:
     id: other
     attributes:
       label: Other ways, and what it could break
-  - type: textarea
+  - type: dropdown
     id: who
     attributes:
-      label: Will you or your agent build it?
+      label: Who builds it?
+      description: You don't need to wait for an answer.
+      options:
+        - I'm on it, with or without an agent
+        - It's free for anyone to pick up
+    validations:
+      required: true

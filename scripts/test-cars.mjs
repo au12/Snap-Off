@@ -12,7 +12,7 @@ let bad=0;const ok=(what,yes,more='')=>{if(!yes)bad++;console.log(yes?'ok   ':'W
 let out='';try{out=execFileSync('node',[A+'/scripts/check-data.mjs',T+'/cars/test-car'],{encoding:'utf8'})}catch(e){out=e.stdout}
 ok('the only thing wrong with a new car is its gray box',out.split('\n').filter(l=>l.startsWith('WRONG')).length===1&&/placeholder is still/.test(out),out);
 // two new cars side by side pass the layout check, which asks git for the files
-run('scripts/new-car.mjs','second-car','2001 Second Car','--length','410','--width','172','--height','130','--wheelbase','240');execFileSync('git',['init','-q'],{cwd:T});execFileSync('git',['add','-A'],{cwd:T});
+run('scripts/new-car.mjs','second-car','2001 Second Car','--length','410','--width','172','--height','130','--wheelbase','240','--driver','right');execFileSync('git',['init','-q'],{cwd:T});execFileSync('git',['add','-A'],{cwd:T});
 let tidy;try{tidy=run('scripts/check-layout.mjs')}catch(e){tidy=e.stdout}ok('new cars pass the layout check',/^all right/.test(tidy),tidy);
 process.env.APP=T;const {start}=await import('./serve.mjs');const {g,end}=await start(1280,720,false,{car:'test-car'});await g.waitForFunction('garage.loaded()',{timeout:60000});
 const brand=()=>g.evaluate(()=>document.getElementById('brand').textContent),W=t=>new Promise(r=>setTimeout(r,t)),key=k=>g.evaluate(k=>localStorage[k]??null,k);
@@ -28,4 +28,7 @@ await g.reload();await W(1500);ok('the choice is kept',/Mazdaspeed/.test(await b
 await g.evaluate(()=>[...document.querySelectorAll('#sheet button')]);await jobs();await g.evaluate(()=>[...document.querySelectorAll('button')].find(b=>b.textContent==='Reset all jobs').click());await g.evaluate(()=>[...document.querySelectorAll('button')].find(b=>b.textContent==='Clear').click());
 ok('Reset all jobs leaves the other car alone',!await key('garage-at-psBelt')&&!!await key('garage-test-car~at-wash'));
 await g.evaluate(()=>localStorage['shown-car']='gone');await g.reload();await W(1500);ok('a car that is gone falls back to the first',/Mazdaspeed/.test(await brand()));
+// a right-hand-drive car: the same data, the names of the sides swapped
+fs.writeFileSync(`${T}/cars/second-car/data/procedures.js`,"export default { washIt: { name: 'Wash it', steps: [{ part: 'placeholder', do: 'Rinse the car.', tools: [] }] } };");fs.writeFileSync(`${T}/cars/second-car/data/jobs.js`,"export default { wash: { name: 'Wash', sides: true, part: 'placeholder', parts: [], procedures: ['washIt'] } };");fs.writeFileSync(`${T}/cars/second-car/data/menu.js`,"export default [['Care', ['wash']]];");
+await g.goto(g.url().split('?')[0]+'?car=second-car');await g.waitForFunction('window.garage?.loaded()',{timeout:60000});await g.evaluate(()=>garage.openJob('wash'));await W(300);const sides=await g.evaluate(()=>[...document.querySelectorAll('#areas button')].map(b=>b.textContent).join());ok('a right-hand-drive car has the driver on the right',sides==='Passenger’s side,Driver’s side',sides);
 await end();fs.rmSync(T,{recursive:true});console.log(bad?bad+' wrong':'all right');process.exit(bad?1:0);

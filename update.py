@@ -19,7 +19,7 @@
 import argparse, base64, concurrent.futures as cf, datetime, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-PAGE = {'slug': '341302d6-9b11-43c9-90df-47ff10bf3afe', 'artifact_title': 'Miata garage', 'shared_live': 'public'}
+PAGE = {'slug': '341302d6-9b11-43c9-90df-47ff10bf3afe', 'artifact_title': 'garage', 'shared_live': 'public'}
 APP = ['index.html', 'app.css', 'js', 'data', 'model', 'cars', 'lib']                # the first car is in data/ and model/, the others in cars/KEY/
 SYNCED = APP + ['model-src', 'scripts']                                              # what the checks look at
 REPO, OWNER = 'iprotsiuk/garage', 'iprotsiuk'

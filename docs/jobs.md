@@ -1,8 +1,10 @@
 # Parts, jobs and steps
 
-Every field of the data files. They are the same for every car: the first one has them in `data/`, others in `cars/KEY/data/`. A job is only data. If a job seems to need code in `js/`, open an issue: the app has one way for each thing, and every job uses it.
+Every field of the data files. They are the same for every car: the first one has them in `data/`, others in `cars/KEY/data/`. A job is only data. If a job seems to need code in `js/`, look for the way the app already has: every job uses the same one. If there is none, add it for all jobs, in a pull request of its own.
 
 Coordinates are app units: 1 = 10 cm, `[to the car's left, up, forward]`.
+
+Wherever a field takes `'driver'` or `'passenger'`, `'driver'` means the car's left and `'passenger'` its right. With `driver: 'right'` in `car.js` the app shows the right names for a right-hand-drive car.
 
 ## Parts: `parts.js` and `details.js`
 
@@ -36,7 +38,7 @@ The app shows the whole car in one view. An area (`bay`, `cabin`, `door`, `trunk
 | `area`, `shows`, `seeThrough` | Where it is, parts of other areas to show, parts to see through |
 | `related` | `[['altBelt', 'It sits right behind this belt.']]` |
 | `also` | Extra work the user can tick, such as a hose that is easy to reach now |
-| `sides: true` | The app asks for the driver's or passenger's side and mirrors everything. Write it once, for the driver's side |
+| `sides: true` | The app asks for the side and mirrors everything. Write it once, for the car's left |
 | `installs` | `'place/option'`: what is on the car when the job is done |
 
 Each job is in exactly one group of `menu.js`. A job that has to find the cause first, or has versions: [checks.md](checks.md).

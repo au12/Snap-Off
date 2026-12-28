@@ -1,37 +1,24 @@
 name: Add a car
-description: Tell us which car you want to add, so that nobody builds it twice.
+description: Put your car in the garage. Scan it with your phone and start, or skip this and just send a pull request.
 labels: [enhancement]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Great, another car! You can start right away, wherever you live, and just send a pull request. This issue is optional: it helps others with the same car find you.
+
+        1. **Scan it** with your phone: [Scaniverse](https://apps.apple.com/us/app/scaniverse-lidar-3d-scanner/id1541433223) on an iPhone Pro, [KIRI Engine](https://www.kiriengine.app/) on Android and other iPhones, or [another way](https://github.com/iprotsiuk/garage/blob/main/car-src/README.md#2-scan-the-car).
+        2. **Give your coding agent** the prompt from [car-src/README.md](https://github.com/iprotsiuk/garage/blob/main/car-src/README.md). It builds the 3D model and leads you through the rest.
+        3. **Find your manual**, for example on [lemon-manuals.la](https://lemon-manuals.la/), when you get to the repair jobs.
   - type: textarea
     id: car
     attributes:
-      label: The car
-      description: Year, make, model, version, engine, market. No VIN or plate.
+      label: Your car
+      description: Year, make, model and engine. No VIN or plate.
     validations:
       required: true
   - type: textarea
-    id: same
+    id: more
     attributes:
-      label: What it shares with a car that is already in the garage
-      description: For example the same body with another engine, or nothing. Say if it is right-hand drive, the app can't show that yet.
-    validations:
-      required: true
-  - type: textarea
-    id: first
-    attributes:
-      label: The first job you want to add
-    validations:
-      required: true
-  - type: textarea
-    id: sources
-    attributes:
-      label: Sources for values, and for the shape of the parts
-      description: Which manual you have, and whether you can measure or scan the car. Models from elsewhere need a license that allows it.
-    validations:
-      required: true
-  - type: textarea
-    id: who
-    attributes:
-      label: Will you or your agent build it?
-    validations:
-      required: true
+      label: Anything else
+      description: For example the repair job you'd like to have first. You can leave this empty.

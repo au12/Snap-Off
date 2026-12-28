@@ -1,2 +1,2 @@
-# With the rule on main, only the owner's approval counts
+# With the rule on main, only a maintainer's approval counts. New maintainers go on this line
 * @iprotsiuk

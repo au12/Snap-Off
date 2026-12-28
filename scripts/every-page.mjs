@@ -2,7 +2,7 @@
 // APP=app [CAR=key] node every-page.mjs PART OF [w] [h]
 import {start} from './serve.mjs';
 const [k,of,w=1280,h=680]=process.argv.slice(2).map(Number);const {g,end}=await start(w,h,false,{car:process.env.CAR||''});
-await g.evaluate(()=>garage.debug.stop());await g.waitForFunction(process.env.CAR?"garage.loaded()":"garage.hasNode('wire_amp')&&garage.ready()",{timeout:290000});await g.evaluate(()=>garage.debug.stop());await g.waitForFunction("Object.values(garage.debug.nodes).every(o=>o.meshes.every(m=>m.geometry.boundsTree))",{timeout:60000});
+await g.evaluate(()=>garage.debug.stop());await g.waitForFunction(process.env.CAR?"garage.loaded()":"garage.hasNode('wire_amp')&&garage.ready()",{timeout:290000});await g.evaluate(()=>garage.debug.stop());await g.waitForFunction("Object.values(garage.debug.nodes).every(o=>o.meshes.every(m=>m.geometry.boundsTree))",{timeout:290000});
 // the list of pages stays in the browser and is worked off in short calls: one long call would run into the browser's time limit as the app grows
 const total=await g.evaluate(async()=>{const C=(await import('/'+garage.at+'data/checks.js')).default,J=(await import('/'+garage.at+'data/jobs.js')).default,W=(await import('/'+garage.at+'data/circuits.js')).default,P=(await import('/'+garage.at+'data/parts.js')).default,$=i=>document.getElementById(i),seen=new Set,T=[];
  for(const j in J){T.push([j,()=>garage.openJob(j)]);if(C[j])for(const q in C[j].steps||{})if(C[j].steps[q].ask)T.push([j+'?'+q,()=>{localStorage['garage-check-'+j]=JSON.stringify({path:[],at:q});garage.check(j)}]);

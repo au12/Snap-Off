@@ -29,10 +29,9 @@ You need Python 3.11 or newer, curl, and git with Git LFS, which keeps git from 
 
 **For the first car, without write access.** GitHub is reported to refuse Git LFS files from forks (not tested here), so the 3D file goes beside the pull request, not into it:
 
-1. The change needs an issue with the label `accepted`, as in `CONTRIBUTING.md`.
-2. Open the pull request with everything else: the scripts that build the part, the data, the steps. Leave the 3D files out, and say which ones belong to it and that the checks fail without them, if they do.
-3. Zip the `.glb` with only your parts, and the `.blend` if there is one, and drop the zip into a comment on the pull request. GitHub takes up to 25 MB. In Blender first choose File > External Data > Make Paths Relative, so that your computer's user name isn't in it. No scans.
-4. Someone with write access looks at the file, adds it and checks the result.
+1. Open the pull request with everything else: the scripts that build the part, the data, the steps. Leave the 3D files out, and say which ones belong to it and that the checks fail without them, if they do.
+2. Zip the `.glb` with only your parts, and the `.blend` if there is one, and drop the zip into a comment on the pull request. GitHub takes up to 25 MB. In Blender first choose File > External Data > Make Paths Relative, so that your computer's user name isn't in it. No scans.
+3. Someone with write access looks at the file, adds it and checks the result.
 
 **For the first car, with write access:**
 

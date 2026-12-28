@@ -1,20 +1,31 @@
 #!/usr/bin/env python3
 """Lines a 3D scan up with the car's coordinates, so that parts can be modeled to it. Needs: pip install trimesh numpy pillow
+SCAN is a .glb, .gltf, .obj or .ply file, in any scale and any position.
 
   scan.py look SCAN.glb OUT_FOLDER [--at X,Y,Z --size S]
       Pictures from the top, front, back, left and right with a grid, to read coordinates off. --at and --size show a smaller piece, S wide.
-  scan.py fit SCAN.glb OUT.glb --fl X,Y,Z --fr X,Y,Z --rl X,Y,Z --rr X,Y,Z --wheelbase CM --hub CM [--hub-rear CM]
+  scan.py fit SCAN.glb OUT.glb --fl X,Y,Z --fr X,Y,Z --rl X,Y,Z --rr X,Y,Z --wheelbase CM --tire 205/40R17 [--tire-rear 225/40R17]
       The points are the middles of the four wheels on the outside (front left, front right, rear left, rear right, seen from the driver's seat),
-      in the scan's own coordinates. --hub: tape measure from the ground to the middle of the front wheel.
+      in the scan's own coordinates. The wheelbase is the published one. The tire size gives the height of the wheel's middle;
+      --hub CM and --hub-rear CM take that height itself, for a car where it is known.
       OUT.glb is in app units: 1 = 10 cm, x to the car's left, y up, z forward, 0 at the middle of the front axle on the ground.
       Blender imports it with z up and y to the rear, and exports models the same way back.
 
 Scans stay on your computer. Never commit them: they show plates, streets, and what is in the car."""
-import argparse, os
+import argparse, os, re
 import numpy as np, trimesh
 from PIL import Image, ImageDraw
 
 p3 = lambda s: np.array([float(v) for v in s.split(',')])
+
+
+def hub(tire):
+    """Height of the wheel's middle above the ground in cm: half the tire's diameter, less 3 % because the car's weight presses it flat."""
+    m = re.fullmatch(r'P?(\d{3})/(\d{2})Z?R?(\d{2})', tire.upper().replace(' ', ''))
+    if not m:
+        raise SystemExit(f'STOPPED: {tire} is not a tire size like 205/40R17')
+    width, ratio, rim = map(int, m.groups())
+    return (rim * 2.54 / 2 + width / 10 * ratio / 100) * .97
 
 
 def points(path, n=3_000_000):
@@ -82,7 +93,8 @@ def fit(a):
     x = unit(x - z * (x @ z))
     y = np.cross(z, x)
     s = a.wheelbase / 10 / np.linalg.norm(front - rear)
-    hf, hr = a.hub / 10, (a.hub_rear or a.hub) / 10
+    front_hub = a.hub or hub(a.tire)
+    hf, hr = front_hub / 10, (a.hub_rear or (hub(a.tire_rear) if a.tire_rear else front_hub)) / 10
     t = np.arcsin((hf - hr) / (a.wheelbase / 10))                                # wheels of two sizes: the ground isn't parallel to the line between the axles
     tilt = np.array([[1, 0, 0], [0, np.cos(t), np.sin(t)], [0, -np.sin(t), np.cos(t)]])
     R = tilt @ np.stack([x, y, z])
@@ -91,11 +103,14 @@ def fit(a):
     M[:3, 3] = np.array([0, hf, 0]) - s * R @ front
     q = {k: M[:3, :3] @ v + M[:3, 3] for k, v in dict(fl=fl, fr=fr, rl=rl, rr=rr).items()}
     print(f'scale: the scan was {(s * 10 / 100 - 1) * -100:+.1f} % off, if it was in meters')
-    print(f"compare with a tape measure: front wheels, outside to outside at the middle, {(q['fl'] - q['fr'])[0] * 10:.1f} cm; rear wheels {(q['rl'] - q['rr'])[0] * 10:.1f} cm")
+    print(f"compare with the published track plus the width of a tire: front wheels, outside to outside at the middle, {(q['fl'] - q['fr'])[0] * 10:.1f} cm; rear wheels {(q['rl'] - q['rr'])[0] * 10:.1f} cm")
     print(f"left against right wheelbase: {((q['fl'] - q['rl'])[2] - (q['fr'] - q['rr'])[2]) * 10:+.1f} cm, twist: {((q['fl'] - q['fr'])[1] - (q['rl'] - q['rr'])[1]) * 10:+.1f} cm")
-    print('More than 2 cm off anywhere: pick the points again, or scan again.')
-    if np.linalg.norm(fl - fr) == 0 or y @ [0, 1, 0] < .5:
-        raise SystemExit('STOPPED: up would not be up. Left and right, or front and rear, are swapped')
+    print('Left against right or twist more than 2 cm off: pick the points again, or scan again. The track may differ more, with other wheels.')
+    # the body stands higher over the wheels' middles than the ground lies under them, whichever way the scan was exported
+    P = (points(a.scan, 200_000)[0] - front) @ (s * R).T
+    P = P[(abs(P[:, 0]) < q['fl'][0]) & (P[:, 2] < 0) & (P[:, 2] > -a.wheelbase / 10)][:, 1]
+    if len(P) and np.percentile(P, 99) < -np.percentile(P, 1):
+        raise SystemExit('STOPPED: the car would be upside down. Left and right, or front and rear, are swapped')
     scene = trimesh.load(a.scan, force='scene')
     scene.apply_transform(M)
     scene.export(a.out)
@@ -112,7 +127,10 @@ def main():
     for k in ('fl', 'fr', 'rl', 'rr'):
         c.add_argument('--' + k, required=True)
     c.add_argument('--wheelbase', type=float, required=True)
-    c.add_argument('--hub', type=float, required=True)
+    height = c.add_mutually_exclusive_group(required=True)
+    height.add_argument('--tire')
+    height.add_argument('--hub', type=float)
+    c.add_argument('--tire-rear')
     c.add_argument('--hub-rear', type=float)
     for q in (b, c):
         q.add_argument('scan')

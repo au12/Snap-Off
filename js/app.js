@@ -1,4 +1,4 @@
-import { cars, shown, show as showCar, car, parts, procedures, jobs, menu, checks, safety, toolbox, places, circuits, colors, areas, files, first, pathsFile } from './car.js';
+import { cars, shown, show as showCar, car, parts, procedures, jobs, menu, checks, safety, toolbox, places, circuits, colors, areas, files, first, pathsFile, sideName } from './car.js';
 import { createViewer } from './viewer.js';
 import { store, savedIn, connect } from './saved.js';
 
@@ -283,7 +283,7 @@ function onMyCar() {
       tried && el('p', { textContent: 'Only a look. Select it if it is on your car.' }), jobsToo.changed?.length > 0 && el('p', { textContent: 'Changes these jobs: ' + names(jobsToo.changed) }), jobsToo.lost?.length > 0 && el('p', { textContent: 'No longer needed: ' + names(jobsToo.lost) }), ...(on || tried ? clashNotes(id) : []));
   };
   const jobName = l => { const [j, end] = l.job.split('/'), side = l.side && sideName(l.side); return [jobs[j].name, end && checks[j]?.ends[end]?.name, side].filter(Boolean).join(', '); };
-  const sideName = s => s === 'passenger' ? 'passenger’s side' : 'driver’s side', dated = l => el('small', { textContent: new Date(l.at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) }), drop = l => { store.set(l.k, null); again(); };
+  const dated = l => el('small', { textContent: new Date(l.at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) }), drop = l => { store.set(l.k, null); again(); };
   const entry = (l, text, name) => { const b = el('button', { className: 'quiet', textContent: 'Remove', on: () => drop(l) }); b.setAttribute('aria-label', 'Remove ' + name); return el('li', {}, el('span', {}, ...text, ' ', dated(l)), b); };
   const log = finished(), written = notes(), box = el('div', {}, ...Object.entries(places).map(([k, p]) => block(p.name, el('ul', { className: 'ticks' }, option(k, '', p.now), ...Object.entries(p.options).map(([o, text]) => option(k, o, text))))),
     written.length > 0 && block('Notes', el('ul', { className: 'lines' }, ...written.map(n => entry(n, [n.text, el('small', { textContent: [parts[n.part]?.name, n.side && sideName(n.side), n.step].filter(Boolean).join(', ') })], 'the note')))),
@@ -446,7 +446,7 @@ function openJob(id) {
   const tick = a => el('li', {}, el('label', { className: 'tick' }, el('input', { type: 'checkbox', checked: on.includes(a.id), onchange: e => { store.set('also-' + id, e.target.checked ? [...on, a.id] : on.filter(x => x !== a.id)); const y = $('sheet').scrollTop; openJob(id); $('sheet').scrollTop = y; } }),
     el('span', {}, el('b', { textContent: 'Replace the ' + parts[a.part].name.toLowerCase() }), el('small', { textContent: a.why }))));
   const safe = [...new Set([...union(list, 'safety'), ...(tree?.safety || [])])], tools = toolRows(tree ? checkSteps(tree).map(s => ({ ...s, word: 'check' })) : steps.map((s, i) => ({ ...s, word: 'step', number: i + 1, on: () => guide(id, i) }))), supplies = union(list, 'supplies');
-  const sides = job.sides && !end && el('div', { id: 'areas', role: 'group', ariaLabel: 'Side of the car' }, ...['driver', 'passenger'].map(s => { const b = el('button', { textContent: s === 'driver' ? 'Driver’s side' : 'Passenger’s side', on: () => { store.set('side-' + j, s); openJob(id); } }); b.setAttribute('aria-pressed', String(s === sideOf(j))); return b; }));
+  const sides = job.sides && !end && el('div', { id: 'areas', role: 'group', ariaLabel: 'Side of the car' }, ...['driver', 'passenger'].map(s => { const b = el('button', { textContent: sideName(s).replace(/^./, c => c.toUpperCase()), on: () => { store.set('side-' + j, s); openJob(id); } }); b.setAttribute('aria-pressed', String(s === sideOf(j))); return b; }));
   const go = (textContent, on) => el('button', { className: 'go', textContent, on }), again = () => { keep(j, null); store.set('at-' + key(id), null); runCheck(j); };
   const over = () => { for (const e in checks[j].ends) store.set('at-' + key(j + '/' + e), null); keep(j, null); runCheck(j); };
   const undoLast = () => { keep(j, { path: st.path.slice(0, -1), at: st.path.at(-1)[0], i: 9999 }); runCheck(j); };
@@ -470,7 +470,7 @@ function openJob(id) {
     nav || el('nav', { className: at > 0 ? 'two' : 'one' }, at > 0 && el('button', { textContent: 'Start over', on: () => guide(id, 0) }), el('button', { className: 'go', textContent: at > 0 ? `Continue at step ${at + 1}` : 'Start', on: () => guide(id, Math.max(0, at)) })));
   // a job that puts on the part it shows: the car as it is with that part, so the bar's seats and trims fit around it
   const fits = job.installs && absent(job.part, j) && asTried(job.installs, () => !absent(job.part)), look = () => fits ? asTried(job.installs, () => [offCar([], 0, before), atRest()]) : [offCar([], 0, before, j, job.part), atRest(j)];
-  view?.enter(area, using(job, area), job.shows, sideOf(id)); when(needs(job, area), areas[area].name, () => { const [off, rest] = look(); view.feature(job.part, follow(job).view, job.seeThrough, off, held([], 0, before), rest); bodyButtons(); });
+  view?.enter(area, using(job, area), job.shows, sideOf(id)); when(needs(job, area), areas[area].name, () => { const [off, rest] = look(); view.feature(job.part, follow(job).view || areas[area].view, job.seeThrough, off, held([], 0, before), rest); bodyButtons(); });
 }
 
 // ---- the guide

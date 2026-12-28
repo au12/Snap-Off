@@ -1,6 +1,21 @@
 # From a 3D scan to a car in the garage
 
-For agents and people who add their own car. You need the car, a phone that can scan it, a tape measure and the service manual. Read `AGENTS.md` first; its rules on torques, sources and safety apply to every car.
+Got a car and a phone? Then you can add your car to the garage, wherever you live. You walk around it with a scanning app. Your coding agent builds the 3D model, writes the steps, checks everything and opens the pull request. Nothing has to be measured by hand, and nobody has to say yes first.
+
+**The easy way:** paste this into a coding agent on your computer, such as Claude Code or Codex.
+
+> I want to add my car to https://github.com/iprotsiuk/garage. Read AGENTS.md and car-src/README.md in that repo, then lead me through it one step at a time. Start by asking which car I have and which phone or camera. Do the computer work yourself: set everything up, find the sizes and the manual, build the 3D model from my scan, run the checks. Show me my car in the app, and once I like it, open the pull request from my fork.
+
+**For agents:** read `AGENTS.md` too. Its rules on torques, sources and safety apply to every car. Your user may never have used git, Blender or a terminal, so do that part for them and ask only for what you can't find out: the scan, photos, and what they see on their car.
+
+## What you need
+
+| What | Where |
+|---|---|
+| A scan | iPhone or iPad with LiDAR, any other phone, or a camera: [step 2](#2-scan-the-car). None of these? You can start from published sizes |
+| The service manual | [lemon-manuals.la](https://lemon-manuals.la/), free, no sign-up. More sources, also for cars from elsewhere: [step 7](#7-add-repair-jobs). Not needed for the body and the wheels |
+| On the computer | git, Node 22, Python and Chrome, see "Set up" in `AGENTS.md`. `pip install bpy` brings Blender's 3D tools without Blender |
+| A GitHub account | For your fork and the pull request |
 
 A car is two folders and one line:
 
@@ -12,19 +27,33 @@ A car is two folders and one line:
 
 The first car, the 2005 Mazdaspeed MX-5, is older than this layout and sits in `data/`, `model/` and `model-src/`. Use it as the example for jobs and steps. Don't copy its values: a torque from another car is a wrong torque.
 
-**Start small.** A first pull request with the outer body, the wheels, the parts of one job and that job is a good one. More parts and jobs come one at a time.
+**Start small.** The outer body and the wheels are enough to put your car in the garage. Open a pull request as soon as there is something to show. Parts and jobs can follow one at a time, from you or from others with the same car.
 
-## 1. Agree on it
+## 1. Start
 
-Open an "Add a car" issue and wait until the owner gives it the label `accepted`. `KEY` is make, model and year in small letters, like `honda-s2000-2006`. Left-hand drive only for now: the app calls the left side "driver's side". For a right-hand-drive car, say so in the issue.
+Nothing to apply for, just begin. If you like, open an "Add a car" issue first, so that others with the same car find you.
+
+`KEY` is make, model and year in small letters, like `honda-s2000-2006`.
 
 You don't need the first car's 3D files. Don't run `./update.py models`.
 
 ## 2. Scan the car
 
-- Any app that exports a textured GLB works. On an iPhone or iPad with LiDAR, Scaniverse in mesh mode is free.
+Use what you have:
+
+| You have | Scan with | Good to know |
+|---|---|---|
+| iPhone Pro or iPad Pro with LiDAR | [Scaniverse](https://apps.apple.com/us/app/scaniverse-lidar-3d-scanner/id1541433223) | Free. The first car was scanned with it. Choose a mesh, not a splat, and export it as GLB |
+| Android, or an iPhone without LiDAR | [KIRI Engine](https://www.kiriengine.app/), Photo Scan | Makes a mesh from photos. Its free plan takes up to 150 photos a scan |
+| The same | [RealityScan Mobile](https://apps.apple.com/us/app/realityscan-3d-scanning-app/id1584832280), also in the [Play store](https://play.google.com/store/apps/details?id=com.epicgames.realityscan) | Free, from photos, needs an Epic account. If it gives you an FBX file, your agent can turn it into GLB with `bpy` |
+| Only a camera | [Meshroom](https://github.com/alicevision/Meshroom) on your computer | Free and open source, from photos. Needs an NVIDIA graphics card |
+| None of these | A friend's phone for ten minutes, or no scan at all | Build the body from published sizes and your photos, and write in your README that its shape is an estimate |
+
+We have only tried Scaniverse ourselves. The others are what their makers and current tests say, checked in December 2026, and apps change. Any app works that gives you a mesh as GLB, glTF, OBJ or PLY. A splat (SPZ) doesn't work. A scan from photos has no real size, and that's fine: step 4 sets it.
+
+- **From photos:** take sharp ones that overlap by two thirds, all around the car at two heights, and don't zoom. Shiny paint is the hard part, so choose a cloudy day.
 - Scan outside, in the shade or under clouds, with dry paint. Go around slowly, twice: once at hip height, once from above. Then scan the engine bay with the hood open, and the cabin and trunk, each as its own scan.
-- Write down with a tape measure: length, width, height, wheelbase, ground to the middle of a front and a rear wheel, and three more distances in the engine bay. Expect a scan to be 1 to 4 % too large or small, and 1 to 2 cm off in places. The tape measure decides.
+- Look up the published length, width, height, wheelbase, front and rear track, and the tire size. They set the scale: expect a scan to be 1 to 4 % too large or small, and 1 to 2 cm off in places. That is good enough. Note in your README where the sizes come from.
 - Take photos of everything that you will model. A scan is blurry below a few centimeters: it gives positions and sizes, photos and the manual give shapes.
 
 **Scans and photos stay on your computer.** They show plates, the VIN, your street and what is in the car. They are never committed, not even cropped, and never shown in the app. The parts in the app are modeled to the scan.
@@ -34,7 +63,7 @@ You don't need the first car's 3D files. Don't run `./update.py models`.
     node scripts/new-car.mjs KEY "2006 Honda S2000" --length L --width W --height H --wheelbase B
     python3 -m http.server 8000       # then http://localhost:8000/?car=KEY
 
-The sizes are your own, in cm. The app now shows a gray box of that size, and every data file is there with a note on what goes in. Only edit files of your own car.
+The sizes are the published ones, in cm, with the width without mirrors. Steering wheel on the right? Add `--driver right`, and the app names the sides of the car to match. The app now shows a gray box of that size, and every data file is there with a note on what goes in. Only edit files of your own car.
 
 ## 4. Line the scan up
 
@@ -43,15 +72,33 @@ The sizes are your own, in cm. The app now shows a gray box of that size, and ev
 
 This draws the scan from five sides with a grid. Read off the middle of each wheel, on the outside. `--at X,Y,Z --size 0.5` shows a smaller piece for a better reading. Then:
 
-    python3 car-src/tools/scan.py fit SCAN.glb /tmp/car.glb --fl X,Y,Z --fr X,Y,Z --rl X,Y,Z --rr X,Y,Z --wheelbase B --hub H
+    python3 car-src/tools/scan.py fit SCAN.glb /tmp/car.glb --fl X,Y,Z --fr X,Y,Z --rl X,Y,Z --rr X,Y,Z --wheelbase B --tire 205/40R17
 
-It prints what to compare with the tape measure. For the engine bay, cabin and trunk scans, find the same spots in them and in the whole car, such as strut nuts, hinges and latch bolts, and move them onto `/tmp/car.glb`. Four spots far apart are enough. Check the distances you measured.
+The tire size gives the height of the wheel's middle above the ground. It prints what to compare with the published track and the wheelbase. For the engine bay, cabin and trunk scans, find the same spots in them and in the whole car, such as strut nuts, hinges and latch bolts, and move them onto `/tmp/car.glb`. Four spots far apart are enough.
 
 **Coordinates**, the same everywhere: 1 unit = 10 cm, `[to the car's left, up, forward]`, from the middle of the front axle, on the ground. In Blender the same scan comes in with x to the left, y to the rear and z up. Work there at the same scale and never move the origin.
 
 ## 5. Model the parts
 
-- Import `/tmp/car.glb` in Blender as a reference and build each part to it. Write the parts as Python scripts for `bpy` in `car-src/KEY/`, so that others can change them. Blender files aren't taken: they are stored in Git LFS, and GitHub accepts none from forks. How 3D files are stored: `docs/3d-files.md`.
+Everything here runs from Python, so an agent can do it without opening Blender. `car-src/tools/model.py` makes the first version: it feels the scan from all sides, builds one smooth, symmetric body from it, and adds the wheels.
+
+    pip install bpy                   # it needs one certain Python version. pip finds nothing? See "Requires" on https://pypi.org/project/bpy/
+
+    # car-src/KEY/build.py, run from the repo's folder: python3 car-src/KEY/build.py
+    import sys; sys.path.insert(0, 'car-src/tools')
+    import model as m
+    scan = m.load('/tmp/car.glb')     # app units: 1 = 10 cm
+    m.body(scan, 'body', rear=-31.7, front=8.4, width=17, height=12.4, wheels=[(2.9, 0, 3.2), (2.9, -22.65, 3.2)])
+    m.wheel('wheel_front', x=7.2, y=2.9, z=0, radius=2.95, width=2.05)
+    m.wheel('wheel_rear', x=7.2, y=2.9, z=-22.65, radius=2.95, width=2.05)
+    m.picture('/tmp/model.png'); m.picture('/tmp/scan.png', scan)
+    m.export('/tmp/base.glb')
+
+Put in your car's numbers, then look at both pictures side by side and correct until they agree. That is already enough for a first pull request. After that, go on part by part: glass, lights, mirrors, then what the first job touches.
+
+**How to build one more part:** find its place and size in the scan (`scan.py look SCAN.glb OUT --at X,Y,Z --size S` draws a close-up) and its shape in photos and the manual. Build it in `build.py` from simple shapes with `m.add(name, points, faces, m.material(...))` or any `bpy` tool, look at a picture from close up (`m.picture(path, eye=..., look=...)`), and correct it. `m.at(x, y, z)` turns app coordinates into Blender's. If you or your user prefer to work in Blender itself, there is an official [MCP server](https://www.blender.org/lab/mcp-server/) that lets an agent use it.
+
+- Commit the scripts, so that others can change the parts. Blender files aren't taken: they are stored in Git LFS, and GitHub accepts none from forks. How 3D files are stored: `docs/3d-files.md`.
 - Every part that comes off, turns or is adjusted in a step is its own object with its own name, down to each group of bolts. What never comes off can be one object.
 - The number of bolts, nuts and clamps has to be right. A shape can be an estimate; then say so in your README.
 - Nothing floats and nothing ends in the air: a hose reaches both of its fittings.
@@ -79,7 +126,16 @@ In `cars/KEY/data/`:
 
 ## 7. Add repair jobs
 
-Look up the job in the manual for your exact car, for example on https://lemon-manuals.la/. Take the facts and write them in your own words.
+Look up the job in the manual for your exact car. Take the facts and write them in your own words.
+
+| Where | What it covers |
+|---|---|
+| [lemon-manuals.la](https://lemon-manuals.la/) | About 10,000 cars sold in the US and Canada, 1960 to 2025. Free, no sign-up. The first car's manual is from there |
+| The same site, for a car from elsewhere | Many were sold in North America too, with another engine or on the same platform. Body, brakes and suspension often match, the engine often doesn't. Take only what is the same part, and mark it `'check'` |
+| The car maker's own repair site | The right source for cars not sold there, usually with a paid subscription, such as erWin for Volkswagen, Audi, Škoda and SEAT. In the EU car makers have to give independent repairers access |
+| A printed workshop manual, or the owner's manual | Haynes and others. The owner's manual has fluids, amounts, tire sizes and often the lift points |
+
+Nothing found for a value? Leave the job out for now, or write `No value given` as below. Forums can point you to a value, but they aren't a source for one.
 
     // procedures.js: blocks of steps that several jobs can share
     drainOil: { name: 'Drain the oil', safety: ['hotOil'], steps: [
