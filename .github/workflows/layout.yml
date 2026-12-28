@@ -18,3 +18,4 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/check-layout.mjs
+      - run: node scripts/resources.mjs check

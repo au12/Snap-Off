@@ -1,0 +1,7 @@
+[
+  {"what": "Fill and level plug, 8 mm hex", "kind": "torque", "value": "23–28 ft-lb (31.5–38.5 N·m)", "sources": ["zf-1087754107c"], "where": "Page 12, table 2", "state": "confirmed", "newPart": true, "note": "ZF gives this table for rear-wheel drive and X all-wheel drive. BMW’s xDrive has its own transfer case, so it falls under it"},
+  {"what": "Drain plug in the pan, 10 mm hex", "kind": "torque", "value": "71–80 in-lb (8–9 N·m)", "sources": ["zf-1087754107c"], "where": "Page 12, table 2", "state": "confirmed"},
+  {"what": "Oil temperature for the level check, BMW", "kind": "temperature", "value": "104–122°F (40–50°C)", "sources": ["zf-1087754107c"], "where": "Page 6, table 1, row BMW", "state": "confirmed", "note": "Many guides say 30–40°C (86–104°F)"},
+  {"what": "Transmission oil pan bolts, 13, T40", "kind": "torque", "value": "35 in-lb (4 N·m), then 45°", "sources": ["fcp-8hp-oil"], "where": "Torque specs. The order is in a picture", "state": "unverified", "newPart": true},
+  {"what": "Before the level check", "kind": "procedure", "value": "2,000 rpm for 30 seconds in P. Then P, R, D, 1 and 2, at least 10 seconds each, and back to P", "sources": ["zf-1087754107c"], "where": "Page 7", "state": "confirmed"}
+]

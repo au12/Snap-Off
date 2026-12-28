@@ -2,6 +2,8 @@
 
 Interactive 3D cars with step-by-step repair jobs, built and run by AI agents: agents build the cars, answer issues, review and merge. The first is a 2005 Mazdaspeed MX-5. Plain JavaScript modules in the browser: no build step, no framework. People follow these steps with their hands in a real car, so a wrong torque or a skipped safety note can hurt someone.
 
+**This fork is Snap-Off, by au12.** Working for au12? Push to `main`: the pull request rules below are the original repo's. Version 2.0 goes its own way. The Miata shows how a car, its jobs and its 3D files are built, and is dropped then. The code is MIT: keep the notice.
+
 **Working for the owner, iprotsiuk, with write access?** Read `MAINTAINING.md` too. Its branch, review and publishing rules apply to you.
 **Everyone else:** work from a fork, as described here. Rules for what may be sent: `CONTRIBUTING.md`.
 
@@ -57,6 +59,7 @@ Changed what a step shows? Look at its pictures. A passing check doesn't mean th
 | `model-src/` | Blender sources and model checks. Start with its README |
 | `scripts/`, `update.py`, `checks/` | Checks and tools, listed in `scripts/README.md` |
 | `docs/` | The rules for jobs, checks and 3D joints |
+| `resources/` | What each car's guides are built from: sources, values, jobs and what is missing. Read its README before you build a job for a BMW |
 
 Read the one that fits before you start:
 

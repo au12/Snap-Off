@@ -6,6 +6,7 @@ Run them from the top of the repo. `./update.py check` runs what has to pass, an
 |---|---|
 | `check-data.mjs FOLDER` | Finds wrong ids, tools, torque units, missing parts and dead ends in a car's data. In every check |
 | `check-layout.mjs` | Everything in its place: folders, copies, imports, links in the guides. In every check |
+| `resources.mjs check` | The library of repair sources: ids, states, units. In every check. `fetch` and `pages`: see `resources/README.md` |
 | `eslint.config.mjs` | Finds unused and undefined names. In every check |
 | `every-page.mjs` | Opens every page, check and step: errors, cut-off text, parts out of the picture. In every check |
 | `see.mjs --job JOB` | Lists steps whose part is hidden or too small |

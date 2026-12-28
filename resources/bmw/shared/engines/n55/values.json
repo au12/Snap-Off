@@ -1,0 +1,20 @@
+[
+  {"what": "Engine oil with filter, F36 with xDrive", "kind": "capacity", "value": "6.9 qt (6.5 L)", "sources": ["sib-110115"], "where": "Attached chart, row F32/F33/F34/F36 with AWD", "state": "confirmed"},
+  {"what": "Oil drain plug", "kind": "torque", "value": "18 ft-lb (25 N·m)", "sources": ["sib-110115"], "where": "Same row", "state": "confirmed"},
+  {"what": "Oil filter cap", "kind": "torque", "value": "18 ft-lb (25 N·m)", "sources": ["sib-110115"], "where": "Same row", "state": "confirmed"},
+  {"what": "Crankcase vacuum, N55", "kind": "pressure", "value": "50 mbar, plus or minus 8", "sources": ["sib-110308"], "where": "Page 3, table", "state": "confirmed", "note": "Far outside this range, the vent valve in the valve cover is a suspect"},
+  {"what": "Valve cover screws", "kind": "torque", "value": "75 in-lb (8.5 N·m)", "sources": ["fcp-n55-valve-cover", "ia-n55-valve-cover"], "where": "In both articles", "state": "matched"},
+  {"what": "Oil filter housing to cylinder head", "kind": "torque", "value": "16 ft-lb (22 N·m)", "sources": ["fcp-n5x-oil-filter-housing", "ia-n55-oil-filter-housing"], "where": "In both articles", "state": "matched"},
+  {"what": "Oil cooler to oil filter housing", "kind": "torque", "value": "12 ft-lb (16 N·m)", "sources": ["fcp-n5x-oil-filter-housing", "ia-n55-oil-filter-housing"], "where": "In both articles", "state": "matched"},
+  {"what": "Intake manifold nuts", "kind": "torque", "value": "11 ft-lb (15 N·m)", "sources": ["fcp-n5x-oil-filter-housing", "ia-n55-oil-filter-housing"], "where": "In both articles", "state": "matched"},
+  {"what": "Oil pan bolts M8x26", "kind": "torque", "value": "71 in-lb (8 N·m), then 90°", "sources": ["ia-n55-oil-pan"], "where": "Torque table", "state": "unverified", "newPart": true},
+  {"what": "Oil pan bolts M8x92 and M8x112", "kind": "torque", "value": "71 in-lb (8 N·m), then 180°", "sources": ["ia-n55-oil-pan"], "where": "Torque table", "state": "unverified", "newPart": true},
+  {"what": "Transmission to oil pan M8x50", "kind": "torque", "value": "14 ft-lb (19 N·m)", "sources": ["ia-n55-oil-pan"], "where": "Torque table", "state": "unverified"},
+  {"what": "Turbo flange nuts, 15", "kind": "torque", "value": "71 in-lb (8 N·m), then 115 in-lb (13 N·m)", "sources": ["ia-n55-turbo-lines"], "where": "Torque table", "state": "unverified", "newPart": true},
+  {"what": "Turbo holder screws", "kind": "torque", "value": "15 ft-lb (20 N·m)", "sources": ["ia-n55-turbo-lines"], "where": "Torque table", "state": "unverified", "newPart": true},
+  {"what": "Turbo oil lines, each end", "kind": "torque", "value": "71 in-lb (8 N·m)", "sources": ["ia-n55-turbo-lines"], "where": "Torque table", "state": "unverified"},
+  {"what": "Downpipe clamp", "kind": "torque", "value": "115 in-lb (13 N·m)", "sources": ["ia-n55-turbo-lines"], "where": "Torque table", "state": "unverified", "newPart": true},
+  {"what": "Belt tensioner to engine", "kind": "torque", "value": "28 ft-lb (38 N·m)", "sources": ["ia-n55-drive-belt"], "where": "Torque table", "state": "unverified"},
+  {"what": "Belt idler pulleys", "kind": "torque", "value": "44 ft-lb (60 N·m)", "sources": ["ia-n55-drive-belt"], "where": "Torque table", "state": "unverified"},
+  {"what": "Water pump bolts, 3", "kind": "torque", "value": "85 in-lb (9.6 N·m), then 90°", "sources": ["gotchagarage-water-pump"], "where": "Last steps", "state": "unverified", "newPart": true}
+]

@@ -1,0 +1,57 @@
+{
+  "id": "f36-435i-xdrive-2016",
+  "name": "2016 BMW 435i xDrive Gran Coupe",
+  "make": "BMW",
+  "model": "4 Series",
+  "generation": "F36",
+  "variant": "435i xDrive",
+  "years": [
+    2016
+  ],
+  "market": "US",
+  "typeCode": "4B33",
+  "engine": "N55B30M0, 3.0 L turbo",
+  "transmission": "GA8HP45Z, ZF 8-speed automatic",
+  "drive": "xDrive",
+  "driver": "left",
+  "uses": [
+    "bmw/all-models",
+    "bmw/shared/engines/n55",
+    "bmw/shared/transmissions/ga8hp45",
+    "bmw/shared/driveline/f3x-xdrive",
+    "bmw/shared/chassis/f3x",
+    "zf/8hp"
+  ],
+  "partsCatalog": "https://www.realoem.com/bmw/enUS/partgrp?id=4B33-USA---F36-BMW-435iX",
+  "variations": [
+    {
+      "name": "Brakes: standard, M Sport, or 18-inch M Performance",
+      "changes": "Calipers, discs, pads, rear guard plates"
+    },
+    {
+      "name": "M Performance Power Kit",
+      "changes": "Air box, engine cover, engine software. Factory intake steps and the filter number may not fit"
+    },
+    {
+      "name": "Adaptive dampers",
+      "changes": "Struts and shocks with a cable"
+    },
+    {
+      "name": "Variable sport steering",
+      "changes": "Steering gear"
+    }
+  ],
+  "missingAttachments": [
+    "SI B27 04 15: transfer case fault-finding chart",
+    "SI B11 14 15: oil filter housing instructions",
+    "SI B51 23 15: door handle cable",
+    "SI B51 24 15: exterior mirror",
+    "SI B51 31 16: hood strut mount",
+    "SI B41 03 16: door jamb",
+    "SI B64 09 15: center vent whistle"
+  ],
+  "trainingManuals": [
+    "ST916 N55 Engine",
+    "ST1113 F30 Complete Vehicle"
+  ]
+}

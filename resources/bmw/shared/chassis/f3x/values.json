@@ -1,0 +1,14 @@
+[
+  {"what": "Front underbody panel screws", "kind": "torque", "value": "27 in-lb (3 N·m)", "sources": ["sib-123314"], "where": "Procedure, first step", "state": "confirmed"},
+  {"what": "Front door brake to A-pillar", "kind": "torque", "value": "21 ft-lb (28 N·m)", "sources": ["sib-512518"], "where": "Procedure", "state": "confirmed", "note": "No thread locker"},
+  {"what": "Front door trim screws, 2", "kind": "torque", "value": "23 in-lb (2.6 N·m)", "sources": ["sib-511014"], "where": "Step 3", "state": "unverified", "note": "BMW’s value for the F30"},
+  {"what": "Front control arm and tension strut, inner bolts", "kind": "torque", "value": "74 ft-lb (100 N·m), then 90°", "sources": ["fcp-f30-front-control-arms", "ia-n55-front-differential", "034-front-sway-bar"], "where": "In all three, at ride height", "state": "matched", "newPart": true},
+  {"what": "Front subframe to body", "kind": "torque", "value": "89 ft-lb (120 N·m)", "sources": ["034-front-sway-bar", "ia-n55-front-differential"], "where": "In both", "state": "matched"},
+  {"what": "Steering shaft clamp bolt", "kind": "torque", "value": "18 ft-lb (24 N·m)", "sources": ["034-front-sway-bar", "ia-n55-front-differential"], "where": "In both", "state": "matched", "newPart": true},
+  {"what": "Ball joint nuts of the front control arm and tension strut", "kind": "torque", "value": "129 ft-lb (175 N·m), or 74 ft-lb (100 N·m) then 90°", "sources": ["fcp-f30-front-control-arms", "fcp-f30-front-axles", "034-front-sway-bar"], "where": "FCP gives the first in both guides, 034 the second", "state": "conflict"},
+  {"what": "Tie rod end nut", "kind": "torque", "value": "129 ft-lb (175 N·m), with or without 90°", "sources": ["ia-n55-front-differential", "034-front-sway-bar", "f30post-tension-strut"], "where": "The forum post adds the angle and quotes ISTA, the other two don’t", "state": "conflict"},
+  {"what": "Front brake caliper bracket", "kind": "torque", "value": "81 ft-lb (110 N·m)", "sources": ["fcp-f30-front-axles"], "where": "Refitting the brakes", "state": "unverified"},
+  {"what": "Wheel bolts", "kind": "torque", "value": "103 ft-lb (140 N·m)", "sources": ["ia-n55-front-differential"], "where": "Torque table", "state": "unverified"},
+  {"what": "Rear control arm to subframe", "kind": "torque", "value": "122 ft-lb (165 N·m)", "sources": ["034-rear-sway-bar"], "where": "Last page, at ride height", "state": "unverified"},
+  {"what": "Rear shock, lower bolt", "kind": "torque", "value": "74 ft-lb (100 N·m), then 90°", "sources": ["034-rear-sway-bar"], "where": "Last page, at ride height", "state": "unverified"}
+]

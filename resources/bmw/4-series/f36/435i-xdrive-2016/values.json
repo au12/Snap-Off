@@ -1,0 +1,18 @@
+[
+  {"what": "Length, width, height", "kind": "size", "value": "4,638 × 1,825 × 1,404 mm", "sources": ["bmw-press-f36"], "where": "Body", "state": "confirmed"},
+  {"what": "Wheelbase", "kind": "size", "value": "2,810 mm", "sources": ["bmw-press-f36"], "where": "Body", "state": "confirmed"},
+  {"what": "Track, front and rear", "kind": "size", "value": "1,544 and 1,590 mm", "sources": ["bmw-press-f36"], "where": "Body, with 225/50 R17 tires", "state": "confirmed"},
+  {"what": "Ground clearance", "kind": "size", "value": "145 mm", "sources": ["bmw-press-f36"], "where": "Body", "state": "confirmed"},
+  {"what": "Thermostat", "kind": "part number", "value": "11 53 7 598 865", "sources": ["bmw-f36-parts-2014", "getbmwparts-f36-cooling"], "where": "435i row", "state": "matched"},
+  {"what": "Water pump", "kind": "part number", "value": "11 51 8 635 090", "sources": ["bmw-f36-parts-2014", "getbmwparts-f36-cooling"], "where": "435i row", "state": "matched"},
+  {"what": "Air filter", "kind": "part number", "value": "13 71 7 602 643", "sources": ["bmw-f36-parts-2014"], "where": "435i row, 2014. Check with the VIN", "state": "unverified"},
+  {"what": "Drive belt", "kind": "part number", "value": "11 28 7 628 661", "sources": ["bmw-f36-parts-2014"], "where": "435i row, 2014. Check with the VIN", "state": "unverified"},
+  {"what": "Front brake pads", "kind": "part number", "value": "34 11 6 859 066", "sources": ["bmw-f36-parts-2014"], "where": "435i row, 2014. Check with the VIN", "state": "unverified"},
+  {"what": "Rear brake pads", "kind": "part number", "value": "34 20 6 799 813", "sources": ["bmw-f36-parts-2014"], "where": "435i row, 2014. Check with the VIN", "state": "unverified"},
+  {"what": "Front brake discs", "kind": "part number", "value": "34 11 6 792 223", "sources": ["bmw-f36-parts-2014"], "where": "435i row, 2014. Check with the VIN", "state": "unverified"},
+  {"what": "Oil filter", "kind": "part number", "value": "11 42 7 566 327", "sources": ["bmw-f36-parts-2014"], "where": "435i row, 2014. Check with the VIN", "state": "unverified"},
+  {"what": "Spark plug", "kind": "part number", "value": "12 12 0 037 582", "sources": ["bmw-f36-parts-2014"], "where": "435i row, 2014. Check with the VIN", "state": "unverified"},
+  {"what": "Cabin filter", "kind": "part number", "value": "64 11 9 237 555", "sources": ["bmw-f36-parts-2014"], "where": "435i row, 2014. Check with the VIN", "state": "unverified"},
+  {"what": "Front pad wear sensor", "kind": "part number", "value": "34 35 6 792 289", "sources": ["bmw-f36-parts-2014"], "where": "435i row, 2014. Check with the VIN", "state": "unverified"},
+  {"what": "Rear pad wear sensor", "kind": "part number", "value": "34 35 6 792 292", "sources": ["bmw-f36-parts-2014"], "where": "435i row, 2014. Check with the VIN", "state": "unverified"}
+]

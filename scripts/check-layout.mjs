@@ -9,7 +9,7 @@ const TOP = {
   'GOVERNANCE.md': 'who decides, and what happens if the owner leaves', 'CONTRIBUTORS.md': 'who built what', 'SECURITY.md': 'how to report a security problem', 'CODE_OF_CONDUCT.md': 'how people treat each other', 'LICENSE': 'MIT, for the code', 'LICENSE-CC-BY-SA': 'for models, jobs and parts', 'THIRD-PARTY.md': 'licenses of what others made', 'VERSIONS.md': 'versions of the app, written by update.py',
   'index.html': 'the app’s page', 'app.css': 'the app’s look', 'js': 'the app’s code, the same for every car', 'lib': 'libraries by others',
   'cars': 'every car but the first: data and 3D files', 'car-src': 'scripts that build their 3D files', 'data': 'the first car’s jobs and parts', 'model': 'the first car’s 3D files', 'model-src': 'the first car’s 3D sources',
-  'docs': 'rules and guides, and the README’s pictures', 'scripts': 'checks and tools', 'checks': 'known notes of the checks', 'update.py': 'one command for check, merge and publish',
+  'resources': 'what each car’s repair guides are built from', 'docs': 'rules and guides, and the README’s pictures', 'scripts': 'checks and tools', 'checks': 'known notes of the checks', 'update.py': 'one command for check, merge and publish',
 };
 const SHARED = ['data/tools.js', 'data/circuits.js', 'data/groups.js'];   // of the first car's data, what others may use: new-car.mjs links to them
 const MOST = { code: 700, rules: 120 };                       // lines
@@ -58,7 +58,7 @@ for (const f of files.filter(f => /^js\/.*\.js$/.test(f))) {
 }
 
 // 5. Guides stay short, and what they point to exists. Capitals such as KEY or JOB stand for a name
-const GUIDES = files.filter(f => /^[^/]+\.md$|^docs\/.*\.md$|^(car-src|model-src)\/README\.md$/.test(f) && f !== 'VERSIONS.md');
+const GUIDES = files.filter(f => /^[^/]+\.md$|^docs\/.*\.md$|^(car-src|model-src|resources)\/README\.md$/.test(f) && f !== 'VERSIONS.md');
 const there = (f, p) => [p, at(f, p)].some(q => !q.startsWith('../') && fs.existsSync(path.join(ROOT, q)));
 for (const f of GUIDES) {
   const t = read(f);

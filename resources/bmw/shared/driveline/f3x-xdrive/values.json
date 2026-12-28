@@ -1,0 +1,10 @@
+[
+  {"what": "Front axle shaft bolt", "kind": "torque", "value": "155 ft-lb (210 N·m), then 90°", "sources": ["fcp-f30-front-axles", "ia-n55-front-differential", "f30post-tension-strut"], "where": "In all three", "state": "matched", "newPart": true},
+  {"what": "Rear differential plug", "kind": "torque", "value": "44 ft-lb (60 N·m)", "sources": ["fcp-f30-rear-diff-oil", "f30post-rear-diff-oil"], "where": "In both", "state": "matched"},
+  {"what": "Front differential to oil pan, 4 bolts M12", "kind": "torque", "value": "103 ft-lb (140 N·m)", "sources": ["ia-n55-front-differential"], "where": "Torque table", "state": "unverified"},
+  {"what": "Front differential fill and drain plugs", "kind": "torque", "value": "44 ft-lb (60 N·m)", "sources": ["ia-n55-front-differential"], "where": "Torque table", "state": "unverified", "newPart": true},
+  {"what": "Front driveshaft screws M8", "kind": "torque", "value": "15 ft-lb (20 N·m), then 45°", "sources": ["ia-n55-front-differential"], "where": "Torque table", "state": "unverified", "newPart": true},
+  {"what": "Transfer case fill plug", "kind": "torque", "value": "44 ft-lb (60 N·m)", "sources": ["f30post-transfer-case-values"], "where": "First post", "state": "unverified", "note": "BMW gives the same for its newer transfer cases in SI B27 02 20"},
+  {"what": "Transfer case brace to body", "kind": "torque", "value": "15 ft-lb (20 N·m)", "sources": ["f30post-transfer-case-values"], "where": "First post", "state": "unverified"},
+  {"what": "Transfer case to brace", "kind": "torque", "value": "50 ft-lb (68 N·m)", "sources": ["f30post-transfer-case-values"], "where": "First post", "state": "unverified"}
+]

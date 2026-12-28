@@ -392,7 +392,7 @@ def check_cars():
 def check_tidy():
     """Every file in its place, and no faults in the code. A few seconds."""
     bad = []
-    for cmd in (['node', 'scripts/check-layout.mjs'], ['node', 'scripts/node_modules/eslint/bin/eslint.js', '-c', 'scripts/eslint.config.mjs', 'js', 'data', 'cars', 'scripts']):
+    for cmd in (['node', 'scripts/check-layout.mjs'], ['node', 'scripts/resources.mjs', 'check'], ['node', 'scripts/node_modules/eslint/bin/eslint.js', '-c', 'scripts/eslint.config.mjs', 'js', 'data', 'cars', 'scripts']):
         r = run(*cmd, ok=True)
         if r.returncode:
             wrong = [l for l in r.stdout.split('\n') if l.startswith('WRONG')]

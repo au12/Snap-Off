@@ -18,3 +18,4 @@ model-src/built/
 *.heic
 *.jpg
 *.jpeg
+resources/**/files/
